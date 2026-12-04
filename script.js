@@ -1,3 +1,5 @@
+const WHATSAPP_NUMBER = "94759448230"; // 0759448230
+
 const tabs = document.querySelectorAll(".tab-btn");
 const cards = document.querySelectorAll(".glass-card");
 const searchInput = document.getElementById("search-input");
@@ -5,17 +7,25 @@ const emptyState = document.getElementById("empty-state");
 
 let activeCategory = "all";
 
+function normalizeText(str) {
+  return (str || "")
+    .toLowerCase()
+    .replace(/×/g, "x")
+    .replace(/\s+/g, " ");
+}
+
 function filterCards() {
-  const query = searchInput.value.trim().toLowerCase();
+  const query = normalizeText(searchInput.value.trim());
   let visibleCount = 0;
 
   cards.forEach((card) => {
     const category = card.dataset.category;
-    const title = card.dataset.title.toLowerCase();
-    const desc = card.dataset.desc.toLowerCase();
+    const searchable = normalizeText(
+      `${card.dataset.title} ${card.dataset.tag} ${card.dataset.sizes} ${card.dataset.desc}`
+    );
 
     const matchesCategory = activeCategory === "all" || category === activeCategory;
-    const matchesSearch = !query || title.includes(query) || desc.includes(query);
+    const matchesSearch = !query || searchable.includes(query);
 
     const show = matchesCategory && matchesSearch;
     card.style.display = show ? "flex" : "none";
@@ -40,16 +50,27 @@ searchInput.addEventListener("input", filterCards);
 const modal = document.getElementById("preview-modal");
 const modalBadge = document.getElementById("modal-badge");
 const modalHeading = document.getElementById("modal-heading");
+const modalSizes = document.getElementById("modal-sizes");
 const modalDescription = document.getElementById("modal-description");
 const closeModalBtn = document.getElementById("close-modal");
-const modalDoneBtn = document.getElementById("modal-done");
+const modalWaBtn = document.getElementById("modal-wa-btn");
 
 document.querySelectorAll(".open-preview").forEach((btn) => {
   btn.addEventListener("click", (e) => {
     const card = e.target.closest(".glass-card");
+    const title = card.dataset.title;
+    const sizes = card.dataset.sizes;
+
     modalBadge.textContent = card.dataset.tag;
-    modalHeading.textContent = card.dataset.title;
+    modalHeading.textContent = title;
+    modalSizes.innerHTML = `<strong>Available Metric Sizes:</strong><br>${sizes}`;
     modalDescription.textContent = card.dataset.desc;
+
+    const msg = encodeURIComponent(
+      `Hello JAYAZ, I would like to inquire about "${title}". Sizes: ${sizes}`
+    );
+    modalWaBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
+
     modal.hidden = false;
   });
 });
@@ -59,26 +80,33 @@ function closeModal() {
 }
 
 closeModalBtn.addEventListener("click", closeModal);
-modalDoneBtn.addEventListener("click", closeModal);
 modal.addEventListener("click", (e) => {
   if (e.target === modal) closeModal();
 });
 
-// Quick Form Feedback
+// WhatsApp Inquiry Form
 const quickForm = document.getElementById("quick-form");
-const visitorEmail = document.getElementById("visitor-email");
+const sealRequestInput = document.getElementById("seal-request");
+const sealQtyInput = document.getElementById("seal-qty");
 const formFeedback = document.getElementById("form-feedback");
 
 quickForm.addEventListener("submit", (e) => {
   e.preventDefault();
-  const value = visitorEmail.value.trim();
+  const sealVal = sealRequestInput.value.trim();
+  const extraVal = sealQtyInput.value.trim();
 
-  if (!value || !value.includes("@")) {
-    formFeedback.textContent = "Please enter a valid email address.";
+  if (!sealVal) {
+    formFeedback.textContent = "Please enter the seal type or size (e.g. NOK TC 35x52x8).";
     return;
   }
 
-  formFeedback.textContent = `Invite noted for ${value}!`;
+  const text = `Hello JAYAZ, I need a seal inquiry:\n• Seal / Size: ${sealVal}${
+    extraVal ? `\n• Details / Qty: ${extraVal}` : ""
+  }`;
+  const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+
+  formFeedback.innerHTML = `Opening WhatsApp to 0759448230... <a href="${waUrl}" target="_blank" rel="noopener noreferrer" style="color:#818cf8;text-decoration:underline;">Click here if it didn't open</a>`;
+  window.open(waUrl, "_blank", "noopener,noreferrer");
   quickForm.reset();
 });
 
