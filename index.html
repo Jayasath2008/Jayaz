@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JAYAZ — NOK &amp; Industrial Oil Seals</title>
+  <title>JAYAZ — NOK Oil Seals &amp; Hydraulic Parts</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -22,12 +22,18 @@
 
       <nav class="nav" aria-label="Main Navigation">
         <a href="#explore">NOK Seals</a>
-        <a href="#highlights">Why JAYAZ</a>
-        <a href="#connect">WhatsApp Order</a>
+        <a href="#highlights">Features</a>
+        <a href="#connect">Order</a>
       </nav>
 
-      <a href="https://wa.me/94759448230" target="_blank" rel="noopener noreferrer" class="pill-btn">
-        WhatsApp: 0759448230
+      <a
+        href="https://wa.me/94759448230?text=Hello%20JAYAZ%2C%20I%20would%20like%20to%20inquire%20about%20NOK%20oil%20seals."
+        target="_blank"
+        rel="noopener noreferrer"
+        class="wa-btn wa-btn-sm"
+      >
+        <span class="wa-icon" aria-hidden="true">💬</span>
+        <span>WhatsApp: 0759448230</span>
       </a>
     </div>
   </header>
@@ -35,171 +41,265 @@
   <main id="top">
     <!-- Hero -->
     <section class="hero container">
-      <div class="hero-badge">✦ JAYAZ Sealing Supply • 0759448230</div>
+      <div class="hero-badge">✦ JAYAZ • NOK &amp; Industrial Oil Seals</div>
       <h1 class="hero-title">
-        <span>NOK &amp; Industrial</span> Oil Seals Delivered Fast.
+        <span>NOK Oil Seals</span> &amp; Precision Parts.
       </h1>
       <p class="hero-subtitle">
-        Precision rotary shaft seals, hydraulic U-packings, dust wipers, and metric sealing sizes for motors, vehicles, and heavy machinery.
+        Find exact metric oil seals, hydraulic packings, and dust wipers by size (ID × OD × W). Select one or multiple items and order directly on WhatsApp.
       </p>
+
       <div class="hero-actions">
-        <a href="#explore" class="primary-btn">Browse NOK Sizes</a>
-        <a href="#connect" class="ghost-btn">Order via WhatsApp</a>
+        <a
+          href="https://wa.me/94759448230?text=Hello%20JAYAZ%2C%20I%20want%20to%20order%20oil%20seals."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="wa-btn wa-btn-hero"
+        >
+          <span class="wa-icon" aria-hidden="true">💬</span>
+          <span>Chat on WhatsApp • 0759448230</span>
+        </a>
+        <a href="#explore" class="primary-btn">Browse Seal Catalog</a>
       </div>
 
       <div class="stats-row">
         <div class="stat-box">
           <strong>NOK Specs</strong>
-          <span>Rotary &amp; Hydraulic Profiles</span>
+          <span>TC, SC, VC &amp; Hydraulic</span>
         </div>
         <div class="stat-box">
-          <strong>0759448230</strong>
-          <span>Direct WhatsApp Support</span>
+          <strong id="hero-search-count">0</strong>
+          <span>Searches Recorded</span>
         </div>
         <div class="stat-box">
-          <strong>ID × OD × W</strong>
-          <span>Exact Metric Matching</span>
+          <strong>Multi-Select</strong>
+          <span>Buy Multiple Seals at Once</span>
         </div>
       </div>
     </section>
 
-    <!-- Interactive NOK Seals Catalog -->
+    <!-- Interactive Catalog Section -->
     <section id="explore" class="section container">
-      <div class="section-head">
-        <div>
-          <span class="eyebrow">NOK STANDARD &amp; HYDRAULIC SIZES</span>
-          <h2>Oil Seals &amp; Sizes (mm)</h2>
+      <!-- Big Prominent Search Header Above Search Bar -->
+      <div class="search-hero-banner">
+        <span class="eyebrow">NOK PARTS SEARCH &amp; CATALOG</span>
+        <h2 class="big-search-title">Search NOK Oil Seals by Size or Code</h2>
+        <p class="big-search-sub">
+          Type a size like <strong>35x52x8</strong>, <strong>25x40x8</strong>, <strong>20x35x7</strong>, or search <strong>TC</strong>, <strong>SC</strong>, <strong>VC</strong>, or <strong>Hydraulic</strong>.
+        </p>
+
+        <div class="search-counter-row">
+          <div class="search-count-pill" title="Total searches performed in this browser">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>Search Count:</span>
+            <strong id="search-count-display">0</strong>
+          </div>
+          <span class="showing-text" id="showing-count-text">Showing all 6 seal groups</span>
         </div>
 
-        <div class="toolbar">
+        <div class="search-box-large-wrap">
           <input
             type="search"
             id="search-input"
-            class="search-input"
-            placeholder="Search size (e.g. 35x52x8, 25x40x8, TC, SC)..."
-            aria-label="Search NOK seal sizes"
+            class="search-input-large"
+            placeholder="🔍 Search NOK seal size (e.g. 35x52x8) or name..."
+            aria-label="Search NOK oil seals by size or name"
           />
-          <div class="filter-tabs" role="tablist" aria-label="Seal Categories">
-            <button class="tab-btn active" data-category="all">All</button>
-            <button class="tab-btn" data-category="tc">NOK TC Seals</button>
-            <button class="tab-btn" data-category="sc-vc">NOK SC &amp; VC</button>
-            <button class="tab-btn" data-category="hydraulic">Hydraulic Seals</button>
-          </div>
+          <button type="button" id="clear-search-btn" class="ghost-btn btn-compact">Clear</button>
+        </div>
+
+        <div class="filter-tabs" role="tablist" aria-label="Seal Categories">
+          <button class="tab-btn active" data-category="all">All Seals</button>
+          <button class="tab-btn" data-category="tc">NOK TC Seals</button>
+          <button class="tab-btn" data-category="sc-vc">NOK SC &amp; VC</button>
+          <button class="tab-btn" data-category="hydraulic">Hydraulic Seals</button>
         </div>
       </div>
 
+      <!-- Cards Grid -->
       <div class="cards-grid" id="showcase-grid">
+        <!-- Card 1 -->
         <article
           class="glass-card"
           data-category="tc"
-          data-title="NOK TC Oil Seal — Small &amp; Medium Shafts"
+          data-title="NOK TC Oil Seal (15×25×7 mm)"
           data-tag="NOK TC Type"
-          data-sizes="15×25×7 mm, 20×35×7 mm, 25×40×8 mm, 28×47×7 mm, 30×45×8 mm"
-          data-desc="Rubber-coated outer diameter with garter spring and dust lip (TC profile). Ideal for electric motors, pumps, gearboxes, and shafts exposed to dust or moisture."
+          data-sizes="15×25×7 mm"
+          data-desc="Rubber-coated outer diameter with garter spring and secondary dust lip. Ideal for small electric motors, water pumps, and shafts."
         >
           <div class="card-top">
             <span class="badge">NOK TC Type</span>
-            <span class="card-index">TC-15→30</span>
+            <span class="card-code">TC 15×25×7</span>
           </div>
-          <h3>NOK TC Shaft Seals (15–30 mm ID)</h3>
-          <p class="size-preview"><strong>Sizes:</strong> 15×25×7, 20×35×7, 25×40×8, 28×47×7, 30×45×8 mm</p>
-          <p>Spring-loaded dual-lip oil seals with dust lip for motors, gearboxes, and rotating shafts.</p>
-          <button type="button" class="text-link open-preview">View Sizes &amp; Order →</button>
+          <div class="seal-visual" aria-hidden="true">
+            <svg viewBox="0 0 220 90" class="seal-svg">
+              <rect x="12" y="14" width="196" height="62" rx="12" fill="rgba(15,23,42,0.85)" stroke="rgba(129,140,248,0.45)" stroke-width="2"/>
+              <rect x="44" y="24" width="132" height="42" rx="6" fill="rgba(34,211,238,0.12)" stroke="#22d3ee" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <circle cx="110" cy="45" r="14" fill="rgba(129,140,248,0.22)" stroke="#818cf8" stroke-width="2"/>
+              <text x="110" y="49" text-anchor="middle" fill="#f8fafc" font-size="9" font-weight="700">NOK TC</text>
+            </svg>
+          </div>
+          <h3>NOK TC Oil Seal — 15×25×7 mm</h3>
+          <p class="size-line"><strong>Size (ID×OD×W):</strong> 15 × 25 × 7 mm</p>
+          <p>Dual-lip spring seal with dust lip for small motors, pumps, and rotating shafts.</p>
+          <div class="card-actions">
+            <button type="button" class="select-btn toggle-select">Select Item</button>
+            <button type="button" class="text-link open-preview">Details →</button>
+          </div>
         </article>
 
+        <!-- Card 2 -->
         <article
           class="glass-card"
           data-category="tc"
-          data-title="NOK TC Oil Seal — Heavy &amp; Drive Shafts"
+          data-title="NOK TC Oil Seal (20×35×7 mm)"
           data-tag="NOK TC Type"
-          data-sizes="35×52×8 mm, 40×58×8 mm, 45×65×10 mm, 50×72×10 mm, 60×82×12 mm"
-          data-desc="Heavy-duty NOK TC standard metric oil seals for larger motor shafts, industrial transmissions, axles, and agricultural/construction equipment."
+          data-sizes="20×35×7 mm"
+          data-desc="Standard NOK TC shaft oil seal (20mm ID × 35mm OD × 7mm width) with spring tension and dust lip for motors, gearboxes, and drives."
         >
           <div class="card-top">
             <span class="badge">NOK TC Type</span>
-            <span class="card-index">TC-35→60</span>
+            <span class="card-code">TC 20×35×7</span>
           </div>
-          <h3>NOK TC Shaft Seals (35–60 mm ID)</h3>
-          <p class="size-preview"><strong>Sizes:</strong> 35×52×8, 40×58×8, 45×65×10, 50×72×10, 60×82×12 mm</p>
-          <p>High-durability TC oil seals built to hold lubricant and block contaminants on larger shafts.</p>
-          <button type="button" class="text-link open-preview">View Sizes &amp; Order →</button>
+          <div class="seal-visual" aria-hidden="true">
+            <svg viewBox="0 0 220 90" class="seal-svg">
+              <rect x="12" y="14" width="196" height="62" rx="12" fill="rgba(15,23,42,0.85)" stroke="rgba(129,140,248,0.45)" stroke-width="2"/>
+              <rect x="44" y="24" width="132" height="42" rx="6" fill="rgba(34,211,238,0.12)" stroke="#22d3ee" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <circle cx="110" cy="45" r="14" fill="rgba(129,140,248,0.22)" stroke="#818cf8" stroke-width="2"/>
+              <text x="110" y="49" text-anchor="middle" fill="#f8fafc" font-size="9" font-weight="700">20×35×7</text>
+            </svg>
+          </div>
+          <h3>NOK TC Oil Seal — 20×35×7 mm</h3>
+          <p class="size-line"><strong>Size (ID×OD×W):</strong> 20 × 35 × 7 mm</p>
+          <p>Reliable spring-loaded oil seal with dust protection for industrial motors and gear units.</p>
+          <div class="card-actions">
+            <button type="button" class="select-btn toggle-select">Select Item</button>
+            <button type="button" class="text-link open-preview">Details →</button>
+          </div>
         </article>
 
+        <!-- Card 3 -->
+        <article
+          class="glass-card"
+          data-category="tc"
+          data-title="NOK TC Oil Seal (25×40×8 mm)"
+          data-tag="NOK TC Type"
+          data-sizes="25×40×8 mm"
+          data-desc="Popular NOK TC oil seal (25mm ID × 40mm OD × 8mm width) engineered for electric motors, pumps, gearboxes, and shafts."
+        >
+          <div class="card-top">
+            <span class="badge">NOK TC Type</span>
+            <span class="card-code">TC 25×40×8</span>
+          </div>
+          <div class="seal-visual" aria-hidden="true">
+            <svg viewBox="0 0 220 90" class="seal-svg">
+              <rect x="12" y="14" width="196" height="62" rx="12" fill="rgba(15,23,42,0.85)" stroke="rgba(129,140,248,0.45)" stroke-width="2"/>
+              <rect x="44" y="24" width="132" height="42" rx="6" fill="rgba(34,211,238,0.12)" stroke="#22d3ee" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <circle cx="110" cy="45" r="14" fill="rgba(129,140,248,0.22)" stroke="#818cf8" stroke-width="2"/>
+              <text x="110" y="49" text-anchor="middle" fill="#f8fafc" font-size="9" font-weight="700">25×40×8</text>
+            </svg>
+          </div>
+          <h3>NOK TC Oil Seal — 25×40×8 mm</h3>
+          <p class="size-line"><strong>Size (ID×OD×W):</strong> 25 × 40 × 8 mm</p>
+          <p>High-demand TC profile oil seal for motor shafts, pumps, and machinery transmissions.</p>
+          <div class="card-actions">
+            <button type="button" class="select-btn toggle-select">Select Item</button>
+            <button type="button" class="text-link open-preview">Details →</button>
+          </div>
+        </article>
+
+        <!-- Card 4 -->
+        <article
+          class="glass-card"
+          data-category="tc"
+          data-title="NOK TC Oil Seal (35×52×8 mm)"
+          data-tag="NOK TC Type"
+          data-sizes="35×52×8 mm"
+          data-desc="Heavy-duty NOK TC oil seal (35mm ID × 52mm OD × 8mm width) for larger shafts, industrial drives, and automotive/machinery housings."
+        >
+          <div class="card-top">
+            <span class="badge">NOK TC Type</span>
+            <span class="card-code">TC 35×52×8</span>
+          </div>
+          <div class="seal-visual" aria-hidden="true">
+            <svg viewBox="0 0 220 90" class="seal-svg">
+              <rect x="12" y="14" width="196" height="62" rx="12" fill="rgba(15,23,42,0.85)" stroke="rgba(129,140,248,0.45)" stroke-width="2"/>
+              <rect x="44" y="24" width="132" height="42" rx="6" fill="rgba(34,211,238,0.12)" stroke="#22d3ee" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <circle cx="110" cy="45" r="14" fill="rgba(129,140,248,0.22)" stroke="#818cf8" stroke-width="2"/>
+              <text x="110" y="49" text-anchor="middle" fill="#f8fafc" font-size="9" font-weight="700">35×52×8</text>
+            </svg>
+          </div>
+          <h3>NOK TC Oil Seal — 35×52×8 mm</h3>
+          <p class="size-line"><strong>Size (ID×OD×W):</strong> 35 × 52 × 8 mm</p>
+          <p>Durable dual-lip seal retaining oil while keeping out dust and surface contaminants.</p>
+          <div class="card-actions">
+            <button type="button" class="select-btn toggle-select">Select Item</button>
+            <button type="button" class="text-link open-preview">Details →</button>
+          </div>
+        </article>
+
+        <!-- Card 5 -->
         <article
           class="glass-card"
           data-category="sc-vc"
-          data-title="NOK SC Single Lip Oil Seal"
+          data-title="NOK SC Single Lip Seal (30×45×8 mm)"
           data-tag="NOK SC Type"
-          data-sizes="16×28×7 mm, 22×35×7 mm, 25×38×7 mm, 32×45×8 mm, 35×50×8 mm, 42×62×10 mm"
-          data-desc="NOK SC profile features a single main sealing lip with a garter spring and rubber-covered OD for clean housings and enclosed motor/gearbox applications."
+          data-sizes="30×45×8 mm"
+          data-desc="NOK SC single-lip oil seal with garter spring (30mm ID × 45mm OD × 8mm width) for enclosed oil lubrication and clean motor/gear housings."
         >
           <div class="card-top">
             <span class="badge">NOK SC Type</span>
-            <span class="card-index">SC-SERIES</span>
+            <span class="card-code">SC 30×45×8</span>
           </div>
-          <h3>NOK SC Single Lip Oil Seals</h3>
-          <p class="size-preview"><strong>Sizes:</strong> 16×28×7, 22×35×7, 25×38×7, 32×45×8, 35×50×8, 42×62×10 mm</p>
-          <p>Single-lip spring-loaded seals for enclosed oil lubrication where extra dust lip is not required.</p>
-          <button type="button" class="text-link open-preview">View Sizes &amp; Order →</button>
+          <div class="seal-visual" aria-hidden="true">
+            <svg viewBox="0 0 220 90" class="seal-svg">
+              <rect x="12" y="14" width="196" height="62" rx="12" fill="rgba(15,23,42,0.85)" stroke="rgba(34,211,238,0.45)" stroke-width="2"/>
+              <rect x="48" y="26" width="124" height="38" rx="6" fill="rgba(129,140,248,0.12)" stroke="#818cf8" stroke-width="1.5"/>
+              <circle cx="110" cy="45" r="13" fill="rgba(34,211,238,0.18)" stroke="#22d3ee" stroke-width="2"/>
+              <text x="110" y="49" text-anchor="middle" fill="#f8fafc" font-size="9" font-weight="700">SC 30×45×8</text>
+            </svg>
+          </div>
+          <h3>NOK SC Single Lip — 30×45×8 mm</h3>
+          <p class="size-line"><strong>Size (ID×OD×W):</strong> 30 × 45 × 8 mm</p>
+          <p>Single-lip spring seal for smooth sealing in enclosed oil-lubricated assemblies.</p>
+          <div class="card-actions">
+            <button type="button" class="select-btn toggle-select">Select Item</button>
+            <button type="button" class="text-link open-preview">Details →</button>
+          </div>
         </article>
 
-        <article
-          class="glass-card"
-          data-category="sc-vc"
-          data-title="NOK VC / VB Dust &amp; Grease Lip Seals"
-          data-tag="NOK VC / VB"
-          data-sizes="10×20×5 mm, 12×22×5 mm, 15×25×4 mm, 18×30×5 mm, 20×32×6 mm, 25×37×6 mm"
-          data-desc="Springless elastomeric dust/grease lip seals (VC/VB style) used as auxiliary dirt excluders or light grease retainers alongside bearings and shafts."
-        >
-          <div class="card-top">
-            <span class="badge">NOK VC / VB</span>
-            <span class="card-index">VC/VB-DUST</span>
-          </div>
-          <h3>NOK VC &amp; VB Dust Lip Seals</h3>
-          <p class="size-preview"><strong>Sizes:</strong> 10×20×5, 12×22×5, 15×25×4, 18×30×5, 20×32×6, 25×37×6 mm</p>
-          <p>Flexible dust and grease lip seals for protecting bearings and shafts from fine debris.</p>
-          <button type="button" class="text-link open-preview">View Sizes &amp; Order →</button>
-        </article>
-
+        <!-- Card 6 -->
         <article
           class="glass-card"
           data-category="hydraulic"
-          data-title="NOK Hydraulic Rod &amp; U-Cup Packings"
-          data-tag="Hydraulic U-Seal"
-          data-sizes="20×28×5 mm, 25×33×6 mm, 30×40×6 mm, 35×45×7 mm, 40×50×7 mm, 50×62×8 mm, 63×75×9 mm"
-          data-desc="U-cup hydraulic rod and piston packings (ID × OD × Height) engineered for hydraulic cylinders, jacks, presses, and lifting equipment."
+          data-title="NOK Hydraulic U-Cup Seal (40×50×7 mm)"
+          data-tag="Hydraulic Seal"
+          data-sizes="40×50×7 mm"
+          data-desc="High-pressure hydraulic U-cup seal (40mm ID × 50mm OD × 7mm height) for hydraulic cylinders, rams, and industrial presses."
         >
           <div class="card-top">
-            <span class="badge">Hydraulic U-Seal</span>
-            <span class="card-index">HYD-UCUP</span>
+            <span class="badge">Hydraulic Seal</span>
+            <span class="card-code">HYD 40×50×7</span>
           </div>
-          <h3>Hydraulic U-Cup Packings (ID×OD×H)</h3>
-          <p class="size-preview"><strong>Sizes:</strong> 20×28×5, 25×33×6, 30×40×6, 35×45×7, 40×50×7, 50×62×8, 63×75×9 mm</p>
-          <p>High-resilience U-cup seals for reciprocating hydraulic rods and pistons under pressure.</p>
-          <button type="button" class="text-link open-preview">View Sizes &amp; Order →</button>
-        </article>
-
-        <article
-          class="glass-card"
-          data-category="hydraulic"
-          data-title="Hydraulic Rod Wiper / Dust Seals"
-          data-tag="Hydraulic Wiper"
-          data-sizes="20×28×4/6 mm, 25×33×4.5/6.5 mm, 30×38×5/7 mm, 40×48×5/7 mm, 50×60×6/8.5 mm"
-          data-desc="Hydraulic wiper rings fitted at the cylinder gland to wipe off mud, grit, and moisture on the retracting rod before it enters the main seal."
-        >
-          <div class="card-top">
-            <span class="badge">Hydraulic Wiper</span>
-            <span class="card-index">HYD-WIPER</span>
+          <div class="seal-visual" aria-hidden="true">
+            <svg viewBox="0 0 220 90" class="seal-svg">
+              <rect x="12" y="14" width="196" height="62" rx="12" fill="rgba(15,23,42,0.85)" stroke="rgba(34,211,238,0.45)" stroke-width="2"/>
+              <path d="M65 28 H155 V58 Q155 66 147 66 H73 Q65 66 65 58 Z" fill="rgba(34,211,238,0.15)" stroke="#22d3ee" stroke-width="2"/>
+              <text x="110" y="51" text-anchor="middle" fill="#f8fafc" font-size="9" font-weight="700">HYD 40×50×7</text>
+            </svg>
           </div>
-          <h3>Hydraulic Cylinder Wiper Seals</h3>
-          <p class="size-preview"><strong>Sizes:</strong> 20×28, 25×33, 30×38, 40×48, 50×60 mm (Rod × Bore)</p>
-          <p>Prevents abrasive dirt from scoring chrome rods and damaging internal hydraulic seals.</p>
-          <button type="button" class="text-link open-preview">View Sizes &amp; Order →</button>
+          <h3>Hydraulic U-Cup Seal — 40×50×7 mm</h3>
+          <p class="size-line"><strong>Size (ID×OD×H):</strong> 40 × 50 × 7 mm</p>
+          <p>Pressure-energized U-cup seal designed for hydraulic cylinders and heavy actuators.</p>
+          <div class="card-actions">
+            <button type="button" class="select-btn toggle-select">Select Item</button>
+            <button type="button" class="text-link open-preview">Details →</button>
+          </div>
         </article>
       </div>
 
       <p id="empty-state" class="empty-state" hidden>
-        No matching seal size found in the list. Type your exact size (ID × OD × W) below and send it on WhatsApp (0759448230)!
+        No matching seal found. You can still send your exact size on WhatsApp (0759448230) below!
       </p>
     </section>
 
@@ -207,54 +307,84 @@
     <section id="highlights" class="section container">
       <div class="section-head">
         <div>
-          <span class="eyebrow">JAYAZ ADVANTAGE</span>
-          <h2>Simple, Fast &amp; Accurate</h2>
+          <span class="eyebrow">HOW TO ORDER</span>
+          <h2>Select Multiple Seals &amp; Buy</h2>
         </div>
       </div>
 
       <div class="highlights-grid">
         <div class="highlight-item">
           <div class="highlight-num">01</div>
-          <h3>Measure ID × OD × Width</h3>
-          <p>Check the inner diameter (shaft/rod), outer diameter (housing/bore), and thickness in millimeters.</p>
+          <h3>Search &amp; Pick Items</h3>
+          <p>Search by size or category and click <strong>Select Item</strong> on one or more seals you need.</p>
         </div>
         <div class="highlight-item">
           <div class="highlight-num">02</div>
-          <h3>Direct WhatsApp Inquiry</h3>
-          <p>Message JAYAZ directly on <strong>0759448230</strong> with your size or seal photo for quick confirmation.</p>
+          <h3>Click Buy / WhatsApp</h3>
+          <p>Use the selection bar or order button to open WhatsApp directly with your chosen seals listed.</p>
         </div>
         <div class="highlight-item">
           <div class="highlight-num">03</div>
-          <h3>Workshop &amp; Motor Ready</h3>
-          <p>Built for electric motors, pumps, gearboxes, vehicles, and hydraulic equipment maintenance.</p>
+          <h3>Direct Chat: 0759448230</h3>
+          <p>Every WhatsApp button connects straight to JAYAZ on <strong>0759448230</strong> for fast response.</p>
         </div>
       </div>
     </section>
 
-    <!-- WhatsApp Order / Inquiry Section -->
+    <!-- Order / Custom Inquiry Section -->
     <section id="connect" class="section container">
       <div class="cta-banner">
         <div>
-          <span class="eyebrow">WHATSAPP DIRECT • 0759448230</span>
-          <h2>Order or Ask About a Seal Size</h2>
-          <p>Enter the seal size (e.g. <strong>NOK TC 35×52×8</strong>) and quantity — it opens WhatsApp with your message ready to send to <strong>0759448230</strong>.</p>
+          <span class="eyebrow">WHATSAPP ORDER • 0759448230</span>
+          <h2>Ready to Buy Your Selected Seals?</h2>
+          <p>Selected items appear automatically below, or type any custom NOK size you need and send straight to WhatsApp.</p>
         </div>
 
         <form id="quick-form" class="quick-form" novalidate>
-          <input type="text" id="seal-request" placeholder="Seal type &amp; size (e.g. NOK TC 35x52x8)" required />
-          <input type="text" id="seal-qty" placeholder="Quantity &amp; your name/location (optional)" />
-          <button type="submit" class="primary-btn">Send via WhatsApp (0759448230)</button>
+          <textarea
+            id="selected-items-box"
+            rows="3"
+            placeholder="Selected seals will appear here (or type seal sizes like TC 35x52x8, SC 30x45x8)"
+          ></textarea>
+          <input type="text" id="customer-note" placeholder="Quantity &amp; your name / delivery location" />
+          <div class="form-btn-row">
+            <button type="submit" class="primary-btn" id="buy-now-btn">Buy Now (WhatsApp)</button>
+            <a
+              href="https://wa.me/94759448230"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="wa-btn wa-btn-sm"
+            >
+              <span>💬 Open 0759448230</span>
+            </a>
+          </div>
           <p id="form-feedback" class="form-feedback" aria-live="polite"></p>
         </form>
       </div>
     </section>
   </main>
 
+  <!-- Floating / Docked Multi-Select Buy Bar -->
+  <div class="selection-bar" id="selection-bar" hidden>
+    <div class="container selection-bar-inner">
+      <div class="selection-info">
+        <strong id="selected-count">0 items selected</strong>
+        <span id="selected-summary"></span>
+      </div>
+      <div class="selection-actions">
+        <button type="button" id="clear-selection-btn" class="ghost-btn btn-compact">Clear</button>
+        <button type="button" id="bar-buy-btn" class="wa-btn wa-btn-sm">
+          <span>💬 Buy on WhatsApp</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
   <footer class="footer container">
-    <p>© <span id="year"></span> JAYAZ • WhatsApp: 0759448230 • Oil &amp; Hydraulic Seals</p>
+    <p>© <span id="year"></span> JAYAZ • WhatsApp: 0759448230 • NOK &amp; Hydraulic Seals</p>
   </footer>
 
-  <!-- Size & Order Modal -->
+  <!-- Detail Modal -->
   <div class="modal-overlay" id="preview-modal" hidden>
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-heading">
       <button type="button" class="modal-close" id="close-modal" aria-label="Close modal">✕</button>
@@ -263,8 +393,15 @@
       <div class="modal-specs-box" id="modal-sizes"></div>
       <p id="modal-description"></p>
       <div class="modal-actions">
-        <a href="https://wa.me/94759448230" target="_blank" rel="noopener noreferrer" class="primary-btn" id="modal-wa-btn">
-          Order on WhatsApp →
+        <button type="button" class="primary-btn" id="modal-select-btn">Select This Seal</button>
+        <a
+          href="https://wa.me/94759448230"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="wa-btn wa-btn-sm"
+          id="modal-wa-btn"
+        >
+          <span>💬 Buy on WhatsApp</span>
         </a>
       </div>
     </div>
